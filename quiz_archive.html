@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz</title>
+          <link rel="icon" type="image/x-icon" href="assets/icon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      padding: 30px;
+      margin: 0;
+    }
+    h1, h2 {
+      text-align: center;
+    }
+
+    .quiz-wrapper {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .question {
+      background: #fff;
+      padding: 20px;
+      margin-bottom: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      display: none;
+    }
+    .question.show {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .question p {
+      font-weight: bold;
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    input[type="radio"] {
+      transform: scale(1.2);
+      margin-right: 8px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      background: #000000;
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #3a3a3a;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    .correct {
+      color: green;
+    }
+    .wrong {
+      color: red;
+    }
+
+    #nextPhase {
+      display: none;
+      margin: 30px auto;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Are you the chosen one?</h1>
+  <h2>Check all right options!</h2>
+
+  <div class="quiz-wrapper">
+    <!-- PERGUNTA 1 -->
+    <div class="question" id="q1-container">
+      <p>1. What makes you so special?</p>
+      <label><input type="radio" name="q1" value="cuteness"> Your impossible-to-handle cuteness</label>
+      <label><input type="radio" name="q1" value="kindness"> Your heart-melting kindness</label>
+      <label><input type="radio" name="q1" value="mind"> The way your mind shines</label>
+      <label><input type="radio" name="q1" value="better"> Your magical way of making everything better</label>
+      <div id="extraOption1"></div>
+      <button onclick="checkSpecial('q1', 'result1', 'extraOption1', 2)">Confirm</button>
+      <div id="result1" class="result"></div>
+    </div>
+
+    <!-- PERGUNTA 2 -->
+    <div class="question" id="q2-container">
+      <p>2. What makes you so pretty?</p>
+      <label><input type="radio" name="q2" value="smile"> Your breathtaking smile</label>
+      <label><input type="radio" name="q2" value="curls"> Your stunning curls</label>
+      <label><input type="radio" name="q2" value="eyes"> Your mesmerizing eyes</label>
+      <label><input type="radio" name="q2" value="glow"> Your glow that lights up my world</label>
+      <div id="extraOption2"></div>
+      <button onclick="checkPretty('q2', 'result2', 'extraOption2', 3)">Confirm</button>
+      <div id="result2" class="result"></div>
+    </div>
+
+    <!-- PERGUNTA 3 -->
+    <div class="question" id="q3-container">
+      <p>3. If the creator of these things could wish you one thing for your new year of life, it would be?</p>
+      <label><input type="radio" name="q3" value="happiness"> Infinite happiness</label>
+      <label><input type="radio" name="q3" value="dreams"> Unstoppable dreams</label>
+      <label><input type="radio" name="q3" value="health"> Health and energy</label>
+      <label><input type="radio" name="q3" value="thinkings"> Tons of good thoughts</label>
+      <div id="extraOption3"></div>
+      <button onclick="checkWish('q3', 'result3', 'extraOption3')">Confirm</button>
+      <div id="result3" class="result"></div>
+    </div>
+  </div>
+
+  <!-- BOTÃO FINAL -->
+  <div id="nextPhase">
+    <button onclick="window.location.href='final.html'">Next Phase →</button>
+  </div>
+
+<script>
+let correctAnswers = { q1: false, q2: false, q3: false };
+
+// Mostrar primeira pergunta automaticamente
+document.getElementById("q1-container").classList.add("show");
+
+function checkSpecial(questionName, resultId, extraDivId, nextQuestion) {
+  let chosen = getAnswer(questionName);
+  let resultDiv = document.getElementById(resultId);
+  let extraDiv = document.getElementById(extraDivId);
+
+  if (!chosen) return showError(resultDiv);
+
+  if (chosen === "all") {
+    resultDiv.innerHTML = "✅ Exactly! All of the above ❤";
+    resultDiv.className = "result correct";
+    correctAnswers.q1 = true;
+    showNext(nextQuestion);
+    return;
+  }
+
+  resultDiv.className = "result wrong";
+  if (chosen === "cuteness")
+    resultDiv.innerHTML = "❌ Your impossible-to-handle cuteness is true, but just one star in the galaxy of what makes you special.";
+  if (chosen === "kindness")
+    resultDiv.innerHTML = "❌ Your kindness melts hearts, but that’s only one chapter in the book of you.";
+  if (chosen === "mind")
+    resultDiv.innerHTML = "❌ Your brilliant mind shines, but there’s so much more to you.";
+  if (chosen === "better")
+    resultDiv.innerHTML = "❌ Your magical way of making everything better is amazing, but not the full answer.";
+
+  showCorrectOption(extraDiv, questionName, "all", "All above ❤");
+}
+
+function checkPretty(questionName, resultId, extraDivId, nextQuestion) {
+  let chosen = getAnswer(questionName);
+  let resultDiv = document.getElementById(resultId);
+  let extraDiv = document.getElementById(extraDivId);
+
+  if (!chosen) return showError(resultDiv);
+
+  if (chosen === "charm") {
+    resultDiv.innerHTML = "✅ Literally all of the above, including the ‘special’ ones ❤";
+    resultDiv.className = "result correct";
+    correctAnswers.q2 = true;
+    showNext(nextQuestion);
+    return;
+  }
+
+  resultDiv.className = "result wrong";
+  if (chosen === "smile") resultDiv.innerHTML = "❌ Your breathtaking smile is true, but your beauty could never be summed up in just a smile.";
+  if (chosen === "curls") resultDiv.innerHTML = "❌ Your stunning curls are gorgeous, but your beauty is so much more.";
+  if (chosen === "eyes") resultDiv.innerHTML = "❌ I could get lost in your eyes forever, but that’s not the only reason you’re beautiful.";
+  if (chosen === "glow") resultDiv.innerHTML = "❌ You do light up my world, but you also have a thousand other things that make you beautiful.";
+
+  showCorrectOption(extraDiv, questionName, "charm", "LITERALLY all above ❤");
+}
+
+function checkWish(questionName, resultId, extraDivId) {
+  let chosen = getAnswer(questionName);
+  let resultDiv = document.getElementById(resultId);
+  let extraDiv = document.getElementById(extraDivId);
+
+  if (!chosen) return showError(resultDiv);
+
+  if (chosen === "allt") {
+    resultDiv.innerHTML = "✅ YOU GOT IT RIGHT, i wish you everything good ❤";
+    resultDiv.className = "result correct";
+    correctAnswers.q3 = true;
+    checkIfAllCorrect();
+    return;
+  }
+
+  resultDiv.className = "result wrong";
+  if (chosen === "happiness") resultDiv.innerHTML = "❌ I do really wish you infinite happiness, but hey, look at the last option!";
+  if (chosen === "dreams") resultDiv.innerHTML = "❌ Dreaming is never too much and even cooler if fulfilled, but take a look at the last option!";
+  if (chosen === "health") resultDiv.innerHTML = "❌ I do wish infinite health and energy for you, but there is another option here 😳";
+  if (chosen === "thinkings") resultDiv.innerHTML = "❌ OFC I want TONS of good thoughts for you, but there is a 5th option? 😶";
+
+  showCorrectOption(extraDiv, questionName, "allt", "All of these and so much more ❤");
+}
+
+function getAnswer(questionName) {
+  let options = document.getElementsByName(questionName);
+  for (let opt of options) if (opt.checked) return opt.value;
+  return null;
+}
+
+function showError(div) {
+  div.innerHTML = "❌ Please choose an option!";
+  div.className = "result wrong";
+}
+
+function showCorrectOption(container, questionName, value, text) {
+  if (!document.getElementById(questionName + "-correct")) {
+    let label = document.createElement("label");
+    label.innerHTML = `<input type="radio" name="${questionName}" value="${value}" id="${questionName}-correct"> ${text}`;
+    container.appendChild(label);
+  }
+}
+
+function showNext(nextId) {
+  let next = document.getElementById(`q${nextId}-container`);
+  if (next) {
+    setTimeout(() => next.classList.add("show"), 600);
+  }
+}
+
+function checkIfAllCorrect() {
+  if (correctAnswers.q1 && correctAnswers.q2 && correctAnswers.q3) {
+    document.getElementById("nextPhase").style.display = "block";
+  }
+}
+</script>
+</body>
+</html>

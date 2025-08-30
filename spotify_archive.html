@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Every Line Matters</title>
+          <link rel="icon" type="image/x-icon" href="assets/icon.ico" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white text-black flex flex-col items-center justify-center min-h-screen p-6">
+
+  <!-- Caixa principal englobando tudo -->
+  <div class="bg-gray-100 p-8 rounded-2xl shadow-xl w-full max-w-2xl text-center">
+
+    <h1 class="text-3xl font-bold mb-6">Every Line Matters ❤️</h1>
+
+    <!-- Playlist embed -->
+    <div class="mb-6 w-full">
+      <iframe style="border-radius:12px" 
+        src="https://open.spotify.com/embed/playlist/4BgUfNEiqInQXfrEixG9E2?utm_source=generator&theme=0" 
+        width="100%" height="380" frameBorder="0" 
+        allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+        loading="lazy"></iframe>
+    </div>
+
+    <!-- Code input -->
+    <p class="mb-4">Enter the code hidden in the playlist cover:</p>
+    <input id="codeInput" type="text" placeholder="Type the code here" 
+      class="p-2 w-full rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-black">
+    <button onclick="checkCode()" 
+      class="mt-4 bg-black hover:bg-gray-800 text-white font-semibold px-6 py-2 rounded-lg transition">Confirm</button>
+    <p id="message" class="mt-4"></p>
+
+    <!-- Label para celular -->
+    <button id="toggleCode" class="mt-6 text-sm text-gray-500 hover:text-gray-700 flex items-center mx-auto">
+      if you're doing with your cellphone and can't read this QR Code (but even so remember to read every line)
+      <svg id="arrow" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+      </svg>
+    </button>
+
+    <!-- Código escondido -->
+    <div id="hiddenCode" class="hidden mt-3 text-lg font-mono text-gray-800 bg-white rounded-xl px-4 py-2 shadow-md">
+      forever.143
+    </div>
+  </div>
+
+  <script>
+    const secretCode = "forever.143"; // <- código escondido no QR code da capa
+
+    function checkCode() {
+      const input = document.getElementById("codeInput").value.trim();
+      const msg = document.getElementById("message");
+      if (input.toLowerCase() === secretCode.toLowerCase()) {
+        msg.innerHTML = "✅ Correct! Click <a href='final.html' class='text-pink-500 underline'>here</a> to go to the next step.";
+        msg.className = "text-green-600 mt-4";
+      } else {
+        msg.textContent = "❌ Wrong code, try again.";
+        msg.className = "text-red-500 mt-4";
+      }
+    }
+
+    // Mostrar/esconder o código
+    const toggleBtn = document.getElementById("toggleCode");
+    const hiddenCode = document.getElementById("hiddenCode");
+    const arrow = document.getElementById("arrow");
+
+    toggleBtn.addEventListener("click", () => {
+      hiddenCode.classList.toggle("hidden");
+      arrow.classList.toggle("rotate-180");
+    });
+  </script>
+</body>
+</html>
